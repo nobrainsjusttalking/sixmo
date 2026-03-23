@@ -1,0 +1,20 @@
+
+version: '3.8'
+
+services:
+  sixmo-form-automation:
+    build: .
+    container_name: sixmo-form-automation
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - XAUTHORITY=~/.Xauthority #/tmp/.Xauthority
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY}:/tmp/.Xauthority:ro
+#      - ./app:/app:rw
+      - ./config.yml:/app/config.yml:ro
+      - ./main.py:/app/main.py:ro
+    working_dir: /app
+    command: python main.py
+    # network_mode: host

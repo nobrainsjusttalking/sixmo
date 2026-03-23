@@ -1,0 +1,4 @@
+model:
+  model: "ollama:qwen3.5:9b"
+  num_predict: 7000
+  temperature: 0.4
